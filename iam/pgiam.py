@@ -1172,6 +1172,7 @@ class Db(object):
         }
 
         grant_sets = {}
+        rank_counters = {}
         for grant in grants:
             input_keys = grant.keys()
             for key in GRANTS_REQUIRED_KEYS:
@@ -1183,6 +1184,10 @@ class Db(object):
             namespace = grant.get("capability_grant_namespace")
             method = grant.get("capability_grant_http_method")
             name = grant.get("capability_grant_name")
+            counter_key = (namespace, method)
+            rank_counters[counter_key] = rank_counters.get(counter_key, 0) + 1
+            if grant.get("capability_grant_rank") is None:
+                grant["capability_grant_rank"] = rank_counters[counter_key]
             if not grant_sets.get(namespace):
                 grant_sets[namespace] = {}
             if not grant_sets.get(namespace).get(method):

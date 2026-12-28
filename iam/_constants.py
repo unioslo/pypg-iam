@@ -37,7 +37,6 @@ GRANTS_REQUIRED_KEYS = [
     "capability_grant_hostnames",
     "capability_grant_namespace",
     "capability_grant_http_method",
-    "capability_grant_rank",
     "capability_grant_uri_pattern",
     "capability_grant_required_groups",
 ]
